@@ -5,11 +5,13 @@ import PackageDescription
 
 let package = Package(
     name: "AppVersionChecker",
+    platforms: [.iOS(.v13)], // requires iOS 13+,
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "AppVersionChecker",
-            targets: ["AppVersionChecker"]
+            targets: ["AppVersionChecker"],
+            
         ),
     ],
     targets: [
