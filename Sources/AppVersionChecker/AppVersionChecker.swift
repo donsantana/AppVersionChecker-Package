@@ -7,19 +7,20 @@ import Combine
 
 
 @MainActor
-final class AppVersionChecker: ObservableObject {
-    static let shared = AppVersionChecker()
-    @Published var isUpdateAvailable: Bool = false
-    @Published var appStoreVersion: String?
-    @Published var appStoreUrl: URL?
-    @Published var errorMessage: String?
+public final class AppVersionChecker: ObservableObject {
+    public static let shared = AppVersionChecker()
+    @Published public var isUpdateAvailable: Bool = false
+    @Published public var appStoreVersion: String?
+    @Published public var appStoreUrl: URL?
+    @Published public var errorMessage: String?
+    
     // Check by App Store numeric id (preferred) or comment and use checkForUpdate(bundleID:)
-    func checkForUpdate(appID: String) async {
+    public func checkForUpdate(appID: String) async {
         await fetchAppStoreInfo(urlString: "https://itunes.apple.com/lookup?id=\(appID)")
     }
     
     // Alternative: check by bundle identifier
-    func checkForUpdate(bundleID: String) async {
+    public func checkForUpdate(bundleID: String) async {
         await fetchAppStoreInfo(urlString: "https://itunes.apple.com/lookup?bundleId=\(bundleID)")
     }
     
